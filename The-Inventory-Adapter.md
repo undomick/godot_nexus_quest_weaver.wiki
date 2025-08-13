@@ -110,7 +110,7 @@ This is the final and crucial step. You need to tell Quest Weaver to actually *u
 2.  In the Godot Inspector, find the **`[Integration]`** section.
 3.  Drag and drop your adapter script (e.g., `my_inventory_adapter.gd`) into the **`Inventory Adapter Script`** field.
 
-![Quest Weaver Settings](URL_TO_YOUR_SETTINGS_INVENTORY_ADAPTER_IMAGE.png)
+![Quest Weaver Settings](https://github.com/undomick/godot_quest_weaver/blob/main/docs/media/QWSettings_InvAdapt.png)
 
 ## The Runtime Flow
 
