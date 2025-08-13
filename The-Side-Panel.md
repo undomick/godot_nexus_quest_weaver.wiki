@@ -38,7 +38,7 @@ Right-clicking on any file in the list will open a powerful context menu with se
 
 #### Additional Tools
 
-*   **Update Localization Keys:** This button, located at the bottom of the panel, triggers the **Localization Scanner**. It will scan all quests in your configured `Quest Scan Folder` for player-facing text and add any new, untranslated keys to your localization CSV file.
+*   **Update Localization Keys:** This button, located at the bottom of the panel, triggers the **[[Localization Scanner]]**. It will scan all quests in your configured `Quest Scan Folder` for player-facing text and add any new, untranslated keys to your localization CSV file.
 *   **Documentation & Support Links:** Quick links to open the official documentation or support pages.
 
 The Side Panel is designed to streamline your file management, keeping you focused on creating quests instead of searching for files.
