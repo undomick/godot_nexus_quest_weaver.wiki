@@ -1,4 +1,3 @@
-# Integrating with Your Game:
 
 *   [[Setting up the GameState]]
 *   [[The Inventory Adapter]]
