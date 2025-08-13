@@ -7,6 +7,7 @@
 *   **The Editor UI**
     *   [[The Graph View]]
     *   [[The Properties Panel]]
+    *   [[The Side Panel]]
 *   ---
 *   **Node Reference**
     *   [[Flow Control Nodes]]
