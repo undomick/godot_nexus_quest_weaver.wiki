@@ -20,7 +20,7 @@
 *   **[[Integrating with Your Game]]**
     *   [[Setting up the GameState]]
     *   [[The Inventory Adapter]]
-    *   [[Using Global Events]]
+    *   [[Using Event & EventListener Nodes]]
 *   ---
 *   **Advanced Topics**
     *   [[Creating Custom Nodes]]
