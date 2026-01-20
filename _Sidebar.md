@@ -11,6 +11,7 @@
     *   [[The Graph View]]
     *   [[The Properties Panel]]
     *   [[The Side Panel]]
+    *   [[Validation and Debugging]]
 *   ---
 *   **Node Reference**
     *   [[Flow Control Nodes]]
@@ -25,6 +26,5 @@
 *   ---
 *   **Advanced Topics**
     *   [[Creating Custom Nodes]]
-    *   [[Validation and Debugging]]
 *   ---
 *   **[[Frequently Asked Questions (FAQ)]]**
