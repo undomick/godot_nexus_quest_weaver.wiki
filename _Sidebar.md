@@ -23,6 +23,7 @@
     *   [[Setting up the GameState]]
     *   [[The Inventory Adapter]]
     *   [[Using Event & EventListener Nodes]]
+    *   [[Localization]]
 *   ---
 *   **Advanced Topics**
     *   [[Creating Custom Nodes]]
