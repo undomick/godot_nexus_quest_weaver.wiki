@@ -10,7 +10,7 @@ Whether you're new to Quest Weaver or a returning user, here are the best places
 
 *   **New Users:** The **[[Quick Start: Your First Quest]]** tutorial is the perfect place to start. In just 10 minutes, you will create a complete, functional quest and learn the core concepts of the editor.
 
-*   **Developers:** If you want to connect Quest Weaver to your game's existing systems, head over to the **[[Integrating with Your Game]]** section. You'll find guides on setting up your `GameState`, connecting your inventory, and using the event system.
+*   **Developers:** If you want to connect Quest Weaver to your game's existing systems, head over to the **[[API Reference]]** section. You'll find guides on setting up your `GameState`, connecting your inventory, and using the event system.
 
 ## Core Concepts
 
