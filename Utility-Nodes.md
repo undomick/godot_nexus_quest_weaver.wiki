@@ -17,7 +17,7 @@ The **Comment Node** is a simple, resizable box that allows you to leave notes, 
 
 ---
 
-### Backdrop
+### Backdrop (currently not working as intended)
 
 The **Backdrop** is a large, colored, and (not yet) resizable container that you can place *behind* other nodes. Its purpose is to visually group related sections of your quest graph together.
 
