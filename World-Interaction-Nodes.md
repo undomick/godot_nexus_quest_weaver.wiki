@@ -98,4 +98,4 @@ The **Event Node** is your quest's "mouth." It allows the quest to send a global
     *   **`Payload`**: This is an optional but powerful `Dictionary` where you can add extra context. For example, for a `door_unlocked` event, you could add `{ "door_id": "cellar_door_01" }` to the payload, so your game knows *which* door to unlock.
 3.  In another script in your game (like a level manager), connect to the `QuestWeaverGlobal.quest_event_fired` signal and write the logic to react when the specific `event_name` is received.
 
-*(For a more detailed guide on the two-way communication of events, see the **[[Using Global Events]]** page.)*
+*(For a more detailed guide on the two-way communication of events, see the **[[API Reference]]** page.)*
