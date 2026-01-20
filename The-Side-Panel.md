@@ -51,5 +51,5 @@ Quest Weaver organizes your files automatically. It reads the **"Graph Category"
 *   **Copy Path / UID:** Copies the resource path or the unique ID to your clipboard.
 
 ### Drag & Drop
-You can drag a quest file from the Side Panel tree and drop it into specific fields in the **Inspector**.
+You can drag a quest file from the Side Panel tree and drop it into specific fields in the [**Properties Panel**](https://github.com/undomick/godot_nexus_quest_weaver/wiki/The-Properties-Panel).
 *   **Example:** Drag a quest file into the `Quest Graph Path` property of a **SubGraph Node** to quickly link them.
