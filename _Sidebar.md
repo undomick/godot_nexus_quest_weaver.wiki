@@ -18,11 +18,11 @@
     *   [[Logic & State Nodes]]
     *   [[World Interaction Nodes]]
     *   [[Utility Nodes]]
+    *   [[Using Event & EventListener Nodes]]
 *   ---
 *   **Integrating with Your Game**
     *   [[Setting up the GameState]]
     *   [[The Inventory Adapter]]
-    *   [[Using Event & EventListener Nodes]]
     *   [[Localization]]
 *   ---
 *   **Advanced Topics**
