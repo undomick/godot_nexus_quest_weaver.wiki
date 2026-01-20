@@ -1,105 +1,162 @@
-# Advanced Topics: Creating Custom Nodes
+Quest Weaver is designed to be extensible. If the built-in nodes don't cover your specific game logic (e.g., "Reputation Check" or "Spawn Enemy"), you can easily create your own.
 
-What happens when your game has a truly unique mechanic that doesn't quite fit? Do you have a custom dialogue system, a complex weather controller, or a unique magic crafting mechanic?
+> **⚠️ Architecture Note (v1.0):**
+> Quest Weaver uses a **Blueprint & Instance** architecture.
+> *   **The Node Resource** is a static blueprint. **Never** store runtime variables (like `timer_current_value` or `has_triggered`) in the resource script.
+> *   **The Executor** runs the logic. If you need to store state, write it to the `QuestInstance` provided in the execute method.
 
-This is where Quest Weaver truly shines. It's not just a tool; it's a **framework**. You have the power to create your own **custom nodes**, seamlessly integrating your game's unique features directly into the visual graph editor. This is the ultimate step in making Quest Weaver feel like it was built specifically for your project.
+To create a fully functional custom node, you need three parts:
+1.  **The Resource:** Defines data, ports, and editor appearance.
+2.  **The Editor (Optional):** A UI for the Properties Panel to edit the resource.
+3.  **The Executor:** The runtime logic code.
 
-## The Philosophy: Three Parts of a Whole
+---
 
-Every node in Quest Weaver is made of up to three distinct parts, each with a specific job. When you create a custom node, you're creating these three components:
-
-1.  **The Data Resource (`YourNodeResource.gd`):** It's a `Resource` script that defines the data your node needs to save. What properties will it have in the Inspector? An item ID? A dialogue key? A NodePath? You define it here with `@export` variables.
-
-2.  **The Executor (`YourNodeExecutor.gd`):** It's a simple script that contains the runtime logic. What should this node *do* when the quest reaches it during gameplay? This script receives the `ExecutionContext` and the node's data, and it's where you'll call your game's code.
-
-3.  **The Editor Scene (`your_node_editor.tscn`):** It's a UI scene that defines how the node's properties are displayed in the Properties Panel. Do you want a simple text field, a slider, a dropdown, or a complex, custom interface? You build it here. (This part is optional; simple nodes don't need a custom scene).
-
-## Tutorial: Creating a "Play Sound" Node
-
-Let's build a simple but very useful custom node from scratch: a `PlaySoundNode` that can play a sound effect via an `AudioStreamPlayer`.
-
-### Step 1: The Data Resource
-
-First, we define what data our node needs to store.
-Create a new script: `res://addons/quest_weaver/graph/nodes/play_sound_node_resource.gd`
+## 1. The Resource (Blueprint)
+Create a new script extending `GraphNodeResource`. This defines *what* your node is.
 
 ```gdscript
-# res://addons/quest_weaver/graph/nodes/play_sound_node_resource.gd
+# res://game/quests/nodes/heal_player_node_resource.gd
 @tool
-class_name PlaySoundNodeResource
+class_name HealPlayerNodeResource
 extends GraphNodeResource
 
-# We need a path to the AudioStreamPlayer in our scene.
-@export var audio_player_path: NodePath
+@export var heal_amount: int = 10
 
-# We'll allow the user to override the pitch for fun.
-@export_range(0.1, 4.0) var pitch_scale: float = 1.0
+func _init() -> void:
+    # 1. Define Category (Action, Flow, Logic, or custom)
+    category = "Action"
+    # 2. Define Ports
+    input_ports = ["In"]
+    output_ports = ["Out"]
 
-# Every node needs a basic configuration.
-func _init():
-	category = "Action" # Put it in the "Action" category.
-	input_ports = ["In"]
-	output_ports = ["Out"]
-
-# We'll add a little summary to see the path in the graph.
+# Summary shown on the node in the graph
 func get_editor_summary() -> String:
-	if str(audio_player_path).is_empty():
-		return "[WARN]No Path Set"
-	return "Play on:\n%s" % audio_player_path.get_concatenated_subnames()
+    return "Heal: %d HP" % heal_amount
+
+# Tooltip description in the creation menu
+func get_description() -> String:
+    return "Heals the player by a specific amount."
+
+# Default size in the Graph Editor
+func determine_default_size() -> QWNodeSizes.Size:
+    return QWNodeSizes.Size.SMALL
+
+# --- Serialization (Crucial for Saving/Loading) ---
+
+func to_dictionary() -> Dictionary:
+    var data = super.to_dictionary()
+    data["heal_amount"] = heal_amount
+    return data
+
+func from_dictionary(data: Dictionary):
+    super.from_dictionary(data)
+    heal_amount = data.get("heal_amount", 10)
 ```
-*(Remember to implement the `to_dictionary` and `from_dictionary` functions to save your new variables!)*
 
-### Step 2: The Executor
+---
 
-Now, we define what the node *does* at runtime.
-Create a new script: `res://addons/quest_weaver/logic/executors/play_sound_node_executor.gd`
+## 2. The Editor (Inspector UI)
+Create a scene (usually a `VBoxContainer`) with a script extending `NodePropertyEditorBase`. This allows you to edit the properties of your resource in the Quest Weaver side panel.
+
+**The Scene:**
+*   Root: `VBoxContainer` (Script: `heal_player_node_editor.gd`)
+*   Child: `SpinBox` (Name: `%AmountSpinBox`)
+
+**The Script:**
+```gdscript
+# res://game/quests/nodes/heal_player_node_editor.gd
+@tool
+extends NodePropertyEditorBase
+
+@onready var amount_spinbox: SpinBox = %AmountSpinBox
+
+func _ready() -> void:
+    amount_spinbox.value_changed.connect(_on_amount_changed)
+
+# Called when the user clicks the node in the graph
+func set_node_data(node_data: GraphNodeResource) -> void:
+    super.set_node_data(node_data)
+    
+    # Cast to your specific type
+    if node_data is HealPlayerNodeResource:
+        amount_spinbox.set_value_no_signal(node_data.heal_amount)
+
+# Handle UI changes
+func _on_amount_changed(new_value: float) -> void:
+    # Use 'property_update_requested' to support Undo/Redo automatically
+    if is_instance_valid(edited_node_data):
+        property_update_requested.emit(edited_node_data.id, "heal_amount", int(new_value))
+```
+
+---
+
+## 3. The Executor (Runtime Logic)
+Create a script extending `NodeExecutor`. This script contains the code that runs when the quest reaches this node.
 
 ```gdscript
-# res://addons/quest_weaver/logic/executors/play_sound_node_executor.gd
-class_name PlaySoundNodeExecutor
+# res://game/quests/nodes/heal_player_node_executor.gd
+class_name HealPlayerNodeExecutor
 extends NodeExecutor
 
-func execute(context: ExecutionContext, node: GraphNodeResource) -> void:
-	# Safely cast our node to the correct type.
-	var sound_node = node as PlaySoundNodeResource
-	if not is_instance_valid(sound_node):
-		context.quest_controller.complete_node(node)
-		return
+# Signature: (Context, Blueprint, Runtime Instance)
+func execute(context: ExecutionContext, node: GraphNodeResource, instance: QuestInstance) -> void:
+    var heal_node = node as HealPlayerNodeResource
+    if not is_instance_valid(heal_node): return
 
-	# Find the AudioStreamPlayer in the scene tree.
-	var root = context.quest_controller.get_tree().get_root()
-	var audio_player = root.get_node_or_null(sound_node.audio_player_path)
+    # 1. Access your game systems
+    # You can access singletons, or use context.services to find managers.
+    var player = context.services.get_tree().get_first_node_in_group("Player")
+    
+    if player and player.has_method("heal"):
+        # You can even resolve variables from the quest instance here!
+        # Example: If heal_amount was a string "{var}", you could use instance.resolve_parameter()
+        player.heal(heal_node.heal_amount)
+        
+        # Optional: Log to Quest Weaver console
+        if context.logger:
+            context.logger.log("Action", "Healed player for %d HP" % heal_node.heal_amount)
 
-	if is_instance_valid(audio_player) and audio_player is AudioStreamPlayer:
-		# Set the pitch and play the sound!
-		audio_player.pitch_scale = sound_node.pitch_scale
-		audio_player.play()
-	else:
-		push_warning("PlaySoundNode: Could not find AudioStreamPlayer at path: %s" % sound_node.audio_player_path)
-
-	# IMPORTANT: Complete the node so the quest can continue.
-	context.quest_controller.complete_node(sound_node)
+    # 2. Complete the node to continue the flow
+    # This triggers the output port (Port 0 by default)
+    context.quest_controller.complete_node(node)
 ```
 
-### Step 3: The Editor Scene (Optional)
+---
 
-For a simple node like this, we don't need a fancy editor scene. The default `@export` variables will show up just fine in the Properties Panel. If we wanted a file browser button or a more complex layout, we would create a `.tscn` file and a script that extends `NodePropertyEditorBase`.
+## 4. Registration
+Finally, you need to tell Quest Weaver that this new node exists.
 
-### Step 4: Register Your New Node!
+1.  Open `res://addons/quest_weaver/editor/node_type_registry.gd`.
+2.  Locate the `const DEFINITIONS` array.
+3.  Add your new node entry:
 
-This is the final, magical step that makes your node appear in the "Add Node" menu.
+```gdscript
+    {
+        "resource": preload("res://game/quests/nodes/heal_player_node_resource.gd"),
+        "executor": preload("res://game/quests/nodes/heal_player_node_executor.gd"),
+        "editor": preload("res://game/quests/nodes/heal_player_node_editor.tscn")
+    },
+```
 
-1.  Open your **`NodeTypeRegistry.tres`** file.
-2.  In the Inspector, expand the `Node Types` array.
-3.  Click "Add Element". A new `NodeTypeInfo` resource will be created.
-4.  Configure the new `NodeTypeInfo` resource:
-    *   **`Node Name`**: `Play Sound` (This is the name that will appear in the menu).
-    *   **`Node Script`**: Drag your `play_sound_node_resource.gd` script here.
-    *   **`Editor Scene Path`**: Leave this empty for now.
-    *   **`Executor Script Path`**: Drag your `play_sound_node_executor.gd` script here.
-    *   **`Role`**: `NORMAL`
-    *   **`Default Size`**: `MEDIUM`
+4.  **Reload the Plugin:** Go to *Project Settings -> Plugins* and toggle Quest Weaver off and on again. Your new node will appear in the Right-Click menu!
 
-**Save the `NodeTypeRegistry.tres` file.** The next time you right-click in the Graph View, your "Play Sound" node will be available under the "Action" category, ready to be used!
+---
 
-You have now successfully extended the Quest Weaver engine with your own custom logic. The possibilities are endless!
+## Advanced: Storing State
+If your node needs to wait for something or count things (like a Timer), do **not** store variables in the Resource script. Use the `QuestInstance`.
+
+```gdscript
+# Inside your Executor
+func execute(context, node, instance):
+    # Read state
+    var ticks = instance.get_node_data(node.id, "current_ticks", 0)
+    
+    ticks += 1
+    
+    # Write state
+    instance.set_node_data(node.id, "current_ticks", ticks)
+    
+    if ticks >= 10:
+        context.quest_controller.complete_node(node)
+```
