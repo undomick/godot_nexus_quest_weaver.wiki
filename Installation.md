@@ -43,8 +43,8 @@ That's it! The "Quest Weaver" tab will now appear at the top of your editor.
 
 The **[[Quick Start: Your First Quest]]** tutorial includes a crucial **Step 0** that many new users overlook:
 
-*   **Quest Scan Folder** — Quest Weaver must know where your quest files live. Set this in `quest_weaver_settings.tres` before creating quests.
-*   **GameState** — Required if you use `Set Variable`, `Branch` conditions, or any node that reads/writes global variables. See **[[Setting up the GameState]]**.
-*   **Inventory Adapter** — Required for `Give/Take Item` nodes and `ITEM_COLLECT` objectives. See **[[The Inventory Adapter]]**.
+*   **Quest Scan Folder** - Quest Weaver must know where your quest files live. Set this in `quest_weaver_settings.tres` before creating quests.
+*   **GameState** - Required if you use `Set Variable`, `Branch` conditions, or any node that reads/writes global variables. See **[[Setting up the GameState]]**.
+*   **Inventory Adapter** - Required for `Give/Take Item` nodes and `ITEM_COLLECT` objectives. See **[[The Inventory Adapter]]**.
 
 If you skip these, your quests may not run correctly. The Quick Start guides you through the Quest Scan Folder; for inventory-heavy quests, set up the GameState and Inventory Adapter first.
