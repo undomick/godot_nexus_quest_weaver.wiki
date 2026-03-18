@@ -12,7 +12,10 @@ The **Validator** is a static analysis tool found in the bottom dock of the Ques
 ### How to use
 1. Open a quest graph in the editor.
 2. Open the "Quest Validator" dock at the bottom.
-3. Click **"Validate Active Quest"**.
+3. Use one of the validation buttons:
+    *   **Validate Active Quest** — Use while editing a single quest for fast feedback.
+    *   **Validate Opened Quests** — Use when you've been working on several open quests and want to check all of them.
+    *   **Validate All Quests** — Use before releasing or after project-wide changes; scans every quest in the Quest Registry.
 
 ### Validation Checks
 The tool checks for various issues, categorized by severity:
@@ -29,7 +32,10 @@ If the Validator finds an issue, you can **click on the error message** in the l
 ![The Live-Debugger](https://github.com/undomick/godot_quest_weaver/raw/main/docs/media/live-debugger.gif)
 ## 2. The Live Debugger
 
-Quest Weaver v1.0 features a fully integrated **Live Debugger**. It allows you to watch the flow of your quests in real-time within the Graph Editor while your game is running.
+Quest Weaver features a fully integrated **Live Debugger**. It allows you to watch the flow of your quests in real-time within the Graph Editor while your game is running.
+
+### Quest Weaver Debugger Tab (v1.2+)
+When running the game, open the Godot **Debugger** bottom panel and select the **"Quest Weaver"** tab. It shows active instances, status, variables, and objective states for real-time inspection.
 
 ### How to use
 There is no setup required.
@@ -54,6 +60,9 @@ The nodes in the graph will change their appearance based on their runtime state
 ## 3. Console Logging
 
 For a more detailed, text-based history of what is happening under the hood, Quest Weaver writes logs to the Godot Output console.
+
+### Performance Monitors (v1.4+)
+In debug builds, the Debugger → **Monitors** panel shows Quest Weaver metrics: `RuntimeTotal`, `StateActive`, `StateCompleted`, `StateFailed`, `StateAvailable`, `StateUnavailable`. Use these to profile quest system performance.
 
 ### Configuring Logs
 You can filter which systems should write to the console by editing the **Debug Settings**:

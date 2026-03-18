@@ -1,4 +1,4 @@
-# Tutorial 2: The Daily Patrol (Repeatable Quests)
+﻿# Tutorial 2: The Daily Patrol (Repeatable Quests)
 
 Welcome to the second tutorial! Now that you've mastered the basics, let's dive into a more advanced and powerful feature: creating **repeatable quests**. This is the foundation for daily missions, procedural bounty boards, or any scenario where you want the player to be able to do a section of a quest more than once.
 

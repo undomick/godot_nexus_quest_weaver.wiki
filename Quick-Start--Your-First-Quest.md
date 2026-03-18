@@ -2,6 +2,12 @@
 
 Welcome to your first adventure with Quest Weaver! This tutorial will guide you step-by-step through the process of creating a complete, classic "fetch quest."
 
+### What You Need Before Starting
+
+*   Quest Weaver **installed and enabled** (see **[[Installation]]**).
+*   A **Quest Scan Folder** configured (Step 0 below).
+*   For this fetch quest to work at runtime: a **GameState** and **Inventory Adapter** must be set up. If you skip them, the quest graph will be valid, but Give/Take Item and ITEM_COLLECT objectives will not function. See **[[Setting up the GameState]]** and **[[The Inventory Adapter]]** for setup.
+
 By the end of this guide, you will have learned:
 *   How to properly set up your project for Quest Weaver.
 *   How to create and connect the basic nodes of a quest.
@@ -75,11 +81,11 @@ After the player completes the task, we need to take the quest items, give a rew
 
 1.  Add a **`Give/Take Item Node`**. In its Properties Panel, set it up to **TAKE** 5 `metal_scraps` from the player.
 2.  Add a second **`Give/Take Item Node`**. Set this one up to **GIVE** 1 `quest_foliant` to the player as a reward.
-3.  Add a **`Quest Manipulator Node`**. This node will tell the system that the quest is officially done.
+3.  Add a **`Set Quest Node`** (also shown as "Quest Manipulator" in older docs). This node will tell the system that the quest is officially done.
 
 ### Step 6: Save and Register the Quest ID
 
-This is a crucial workflow step in Quest Weaver. For our `Quest Manipulator` to know *which* quest to complete, the quest's ID must first be registered by the system. The easiest way to trigger this is to save the file.
+This is a crucial workflow step in Quest Weaver. For our **Set Quest Node** to know *which* quest to complete, the quest's ID must first be registered by the system. The easiest way to trigger this is to save the file.
 
 1.  Click the **Save** button in the Side Panel (or press `Ctrl+S`).
 2.  In the Godot Output log at the bottom, you will see a message like `[QuestRegistrar] Quest Registry updated.` This confirms that Quest Weaver now knows about your new "first_errand" quest.
@@ -88,7 +94,7 @@ This is a crucial workflow step in Quest Weaver. For our `Quest Manipulator` to 
 
 Now that the ID is registered, we can configure our final node.
 
-1.  Select the **`Quest Manipulator Node`**.
+1.  Select the **`Set Quest Node`**.
 2.  In the Properties Panel, click into the **`Target Quest ID`** field. A dropdown with autocompletion should appear!
 3.  Select or type **`first_errand`**.
 4.  Ensure the **`Action`** is set to `COMPLETE`.
@@ -101,8 +107,8 @@ Let's wire up the final flow.
 2.  `Quest Context Node` (`Out`) -> `Task Node` (`In`)
 3.  `Task Node` (`Out`) -> The "TAKE" `Give/Take Item Node` (`In`)
 4.  The "TAKE" node (`Success`) -> The "GIVE" `Give/Take Item Node` (`In`)
-5.  The "GIVE" node (`Success`) -> `Quest Manipulator Node` (`In`)
-6.  `Quest Manipulator Node` (`Out`) -> `End Node` (`In`)
+5.  The "GIVE" node (`Success`) -> `Set Quest Node` (`In`)
+6.  `Set Quest Node` (`Out`) -> `End Node` (`In`)
 
 Your final graph should look something like this:
 
@@ -113,3 +119,11 @@ Your final graph should look something like this:
 Click the **Save** button one last time.
 
 **Congratulations!** You have just created your first fully functional quest in Quest Weaver. You've learned how to define a quest, create an objective, reward the player, and formally complete the quest. With these fundamental skills, you are now ready to explore more complex nodes and build incredible adventures!
+
+---
+
+### Troubleshooting
+
+*   **Give/Take Item or ITEM_COLLECT doesn't work in-game?** — Make sure you've registered an **Inventory Adapter** in Quest Weaver Settings and set up a **GameState**. See **[[The Inventory Adapter]]** and **[[Setting up the GameState]]**.
+*   **Quest ID autocompletion is empty?** — Save your quest file first so it gets registered. Check that the file is inside your **Quest Scan Folder**.
+*   **Quest doesn't appear in the game?** — You must call `QuestWeaverGlobal.start_quest_id("first_errand")` from your game (e.g. when the player talks to the NPC). See **[[API Reference]]**.

@@ -42,6 +42,11 @@ Connections define the flow of your quest. Data flows from the output ports (on 
 
 A single output port can only have one outgoing connection. If you drag a new wire from an already connected output port, the old connection will be replaced.
 
+#### Copy and Paste
+
+*   **Copy:** Select one or more nodes and press **`Ctrl+C`** (or `Cmd+C` on Mac). Nodes and their connections (within the selection) are copied.
+*   **Paste:** Press **`Ctrl+V`** (or `Cmd+V` on Mac) to paste at the cursor position. Pasted nodes receive new unique IDs.
+
 #### Deleting Nodes and Connections
 
 *   **To delete nodes:** Select one or more nodes and press the **`Delete`** key.

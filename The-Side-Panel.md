@@ -49,6 +49,7 @@ Quest Weaver organizes your files automatically. It reads the **"Graph Category"
 *   **Close:** Removes the file from the list (does not delete it).
 *   **Show in FileSystem:** Highlights the file in Godot's FileSystem dock.
 *   **Copy Path / UID:** Copies the resource path or the unique ID to your clipboard.
+*   **Collapse All Other Categories** *(v1.3+):* Right-click on a category or file to collapse all other categories. Useful to focus on one group without closing others.
 
 ### Drag & Drop
 You can drag a quest file from the Side Panel tree and drop it into specific fields in the [**Properties Panel**](https://github.com/undomick/godot_nexus_quest_weaver/wiki/The-Properties-Panel).

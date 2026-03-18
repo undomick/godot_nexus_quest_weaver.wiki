@@ -1,5 +1,7 @@
 Quest Weaver comes with a built-in localization system that integrates seamlessly with Godot's native **CSV-to-Translation** workflow. This allows you to write your quest texts inside the editor and automatically generate translation files for them.
 
+**EditorTranslationParserPlugin (v1.2+):** `.quest` files are recognized by Godot's standard localization pipeline. In **Project → Project Settings → Localization**, Quest Weaver's parser plugin ensures that quest text keys are included when you export or scan for translatable strings.
+
 ## 1. Setup
 
 Before you start translating, you need to tell Quest Weaver where to store the data and which languages you want to support.

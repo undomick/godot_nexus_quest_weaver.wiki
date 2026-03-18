@@ -22,7 +22,7 @@ Your custom adapter **must** extend this base class and implement its methods.
 
 ```gdscript
 # This is the "contract" your adapter needs to fulfill.
-# res://addons/quest_weaver/logic/adapters/quest_inventory_adapter_base.gd
+# res://addons/quest_weaver/systems/adapters/quest_inventory_adapter_base.gd
 
 class_name QuestInventoryAdapterBase
 extends RefCounted
@@ -71,7 +71,7 @@ Now, fill in the functions. Your goal is to "forward" the calls from Quest Weave
 Here's a breakdown of how it works:
 
 ```gdscript
-# res://addons/quest_weaver/logic/adapters/simple_inventory_adapter.gd
+# res://addons/quest_weaver/systems/adapters/simple_inventory_adapter.gd
 @tool
 class_name SimpleInventoryAdapter
 extends QuestInventoryAdapterBase

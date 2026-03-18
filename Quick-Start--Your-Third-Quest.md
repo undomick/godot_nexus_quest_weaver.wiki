@@ -1,4 +1,4 @@
-# Tutorial 3: The Ancient Lever (World Interaction)
+﻿# Tutorial 3: The Ancient Lever (World Interaction)
 
 Welcome to the final quick-start tutorial! You've learned how to create tasks and build repeatable content. Now it's time to unlock the full potential of Quest Weaver by making your quests truly **interact with your game world**.
 

@@ -22,11 +22,11 @@ The **Quest Context Node** is the official starting point and definition for any
 
 ---
 
-### Quest Manipulator Node
+### Set Quest Node (Quest Manipulator)
 
-![Quest Manipulator Node](https://github.com/undomick/godot_quest_weaver/blob/main/docs/media/QWnodes_questManipulator_docs.png)
+![Set Quest Node](https://github.com/undomick/godot_quest_weaver/blob/main/docs/media/QWnodes_questManipulator_docs.png)
 
-The **Quest Manipulator Node** allows one quest to directly affect the status of another. This is a powerful tool for creating dependencies and chains of quests. For example, completing a tutorial quest can automatically start the first real story quest.
+The **Set Quest Node** (formerly "Quest Manipulator") allows one quest to directly affect the status of another. This is a powerful tool for creating dependencies, chains, and Quest Board workflows.
 
 **Core Concept:** This node sends a command to the `QuestController` to change the state of a different quest.
 
@@ -38,6 +38,8 @@ The **Quest Manipulator Node** allows one quest to directly affect the status of
         *   `START`: Activates the target quest, setting its status to `ACTIVE`. The target quest will begin executing from its `Start Node`.
         *   `COMPLETE`: Marks the target quest as successfully completed.
         *   `FAIL`: Marks the target quest as failed.
+        *   `MARK_AVAILABLE`: Sets the target quest to `AVAILABLE` (e.g. for Quest Boards, quest chains). The quest appears as offerable without starting automatically.
+        *   `MOVE_TO_CUSTOM_POOL`: Moves the quest to a custom pool (e.g. "daily", "seasonal"). Requires `Custom Pool ID` to be set. Custom pools must be registered in **Quest Weaver Settings** → `additional_pool_scripts`. (v1.5+)
 
 ---
 
@@ -78,19 +80,21 @@ The **Text Node** is used to update or add to a quest's player-facing text *afte
 
 ---
 
-### Complete Objective Node
+### Set Objective Node (Complete Objective)
 
-![Complete Objective Node](https://github.com/undomick/godot_quest_weaver/blob/main/docs/media/QWnodes_completeObjective_docs.png)
+![Set Objective Node](https://github.com/undomick/godot_quest_weaver/blob/main/docs/media/QWnodes_completeObjective_docs.png)
 
-The **Complete Objective Node** provides a way to manually mark a specific objective as complete from anywhere in your quest graph. This is useful for objectives that aren't tied to automatic game events (like collecting an item) but are instead fulfilled by reaching a certain point in the story's logic.
+The **Set Objective Node** (often used as "Complete Objective") changes the status of a specific manual objective from anywhere in your quest graph. Use it when an objective is fulfilled by reaching a story point rather than an automatic game event.
 
-**Core Concept:** This node sends a direct command to the `QuestController` to find a specific, active objective and set its status to `COMPLETED`.
+**Core Concept:** This node sends a direct command to the `QuestController` to find a specific, active objective and set its status.
+
+**Actions:** `COMPLETE`, `FAIL`, or `RESET`. Default is `COMPLETE`.
 
 **How to Use:**
-1.  Ensure you have a `Task Node` elsewhere in your quest with an objective whose **Trigger Type** is set to `MANUAL`. Give this objective a unique and memorable ID (e.g., `sabotaged_the_engine`).
-2.  Place the Complete Objective Node at the point in the quest flow that signifies the objective's completion.
-3.  In the Properties Panel, enter the exact ID of the manual objective into the **`Target Objective ID`** field.
-4.  When the quest flow reaches this node, the system will find the active objective with that ID and complete it.
+1.  Ensure you have a `Task Node` elsewhere in your quest with an objective whose **Trigger Type** is set to `MANUAL`. Give this objective a unique ID (e.g., `sabotaged_the_engine`).
+2.  Place the Set Objective Node at the point where the objective should change.
+3.  In the Properties Panel, enter the objective ID into **`Target Objective ID`** and choose the desired **Action**.
+4.  When the quest flow reaches this node, the system will update the objective's status.
 
 ---
 

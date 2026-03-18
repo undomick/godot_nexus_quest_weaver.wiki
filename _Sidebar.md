@@ -23,7 +23,9 @@
 *   **Integrating with Your Game**
     *   [[Setting up the GameState]]
     *   [[The Inventory Adapter]]
+    *   [[Quest Board and Pools]]
     *   [[Localization]]
+    *   [[Localization Scanner]]
 *   ---
 *   **Advanced Topics**
     *   [[Creating Custom Nodes]]

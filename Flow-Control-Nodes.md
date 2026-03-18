@@ -1,6 +1,8 @@
 # Node Reference: Flow Control Nodes
 
-Flow Control nodes are the backbone of your quest's narrative structure. They are responsible for directing the sequence of events, creating choices, handling parallel tasks, and managing the overall progression of your story.
+Flow Control nodes are the backbone of your quest's narrative structure. They direct the sequence of events, create choices, handle parallel tasks, and manage the overall progression of your story.
+
+> **Note:** The **Event Listener** node (Game → Quest) is documented in **[[Using Event & EventListener Nodes]]**.
 
 ---
 
@@ -105,3 +107,42 @@ The **Timer Node** is a more advanced, non-blocking timer. Unlike the Wait Node,
     *   `On Start`: Fires **immediately** when the timer begins. This is useful for continuing the main quest line while the timer runs.
     *   `On Tick`: Fires **every second** that the timer is running. Useful for periodic events.
     *   `On Finish`: Fires once the timer's duration has been reached.
+
+---
+
+### Anchor Node
+
+The **Anchor Node** is a named target point for **Jump To** nodes. It has no input ports—only an `Out` port that activates when a Jump To node targets it. Use anchors to organize long graphs without drawing wires across the entire canvas.
+
+**Core Concept:** A bookmark or label that Jump To nodes can jump to by name.
+
+**How to Use:**
+1.  Place an Anchor Node where you want the flow to land.
+2.  In the Properties Panel, set a unique **Anchor Name** (e.g., `daily_loop_start`, `failure_branch`).
+3.  Use a **Jump To** node elsewhere in the graph and set its **Target Anchor Name** to match.
+
+---
+
+### Jump To Node
+
+The **Jump To Node** teleports the execution flow to an **Anchor Node** with the matching name within the same quest graph. After jumping, all currently active nodes in that branch are stopped.
+
+**Core Concept:** A goto-style control flow. Use for loops, skip sequences, or simplifying complex wiring.
+
+**How to Use:**
+1.  Add an Anchor Node and give it a name.
+2.  Place a Jump To node in your flow.
+3.  Set **Target Anchor Name** in the Properties Panel to the Anchor's name. The flow will jump there when this node is reached.
+
+---
+
+### Any Complete Node (v1.3+)
+
+The **Any Complete Node** continues as soon as the **first** of multiple parallel inputs completes. It is the opposite of the Synchronize Node's "wait for all"—here you want a race pattern (e.g., "first to reach the finish line wins").
+
+**Core Concept:** Merges multiple paths and proceeds when any one of them completes.
+
+**How to Use:**
+1.  Connect 1–16 input ports from different parallel branches.
+2.  Connect the single `Out` port to the next step. As soon as any input receives flow, the node fires and continues.
+3.  Use the Properties Panel to add or remove input ports (1–16).
