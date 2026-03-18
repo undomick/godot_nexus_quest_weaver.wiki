@@ -3,9 +3,9 @@
 *   **Getting Started**
     *   [[Installation]]
     *   [[API Reference]]
-    *   [[Quick Start: Your First Quest]]
-    *   [[Quick Start: Your Second Quest]]
-    *   [[Quick Start: Your Third Quest]]
+    *   [[Quick-Start--Your-First-Quest]]
+    *   [[Quick-Start--Your-Second-Quest]]
+    *   [[Quick-Start--Your-Third-Quest]]
 *   ---
 *   **The Editor UI**
     *   [[The Graph View]]
