@@ -41,7 +41,7 @@ That's it! The "Quest Weaver" tab will now appear at the top of your editor.
 
 ### Before Your First Quest
 
-The **[[Quick Start: Your First Quest]]** tutorial includes a crucial **Step 0** that many new users overlook:
+The **[[Quick-Start--Your-First-Quest]]** tutorial includes a crucial **Step 0** that many new users overlook:
 
 *   **Quest Scan Folder** - Quest Weaver must know where your quest files live. Set this in `quest_weaver_settings.tres` before creating quests.
 *   **GameState** - Required if you use `Set Variable`, `Branch` conditions, or any node that reads/writes global variables. See **[[Setting up the GameState]]**.
