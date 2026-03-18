@@ -11,7 +11,7 @@ This wiki is your comprehensive guide to understanding, using, and extending the
 If you're brand new to Quest Weaver, follow this path - you won't get lost:
 
 1.  **[[Installation]]** - Install the plugin and enable it in Godot.
-2.  **Set up your project** - Before creating quests, configure the **Quest Scan Folder** and (for fetch/inventory quests) the **GameState** and **Inventory Adapter**. The *[[Quick-Start--Your-First-Quest]]** tutorial walks you through this in Step 0.
+2.  **Set up your project** - Before creating quests, configure the **Quest Scan Folder** and (for fetch/inventory quests) the **GameState** and **Inventory Adapter**. The **[[Quick-Start--Your-First-Quest]]** tutorial walks you through this in Step 0.
 
 ---
 
