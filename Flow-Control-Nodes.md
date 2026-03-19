@@ -21,7 +21,7 @@ The **Branch Node** is the primary tool for creating choices and conditional log
     *   `OR`: **Any** single condition in the list can be true for the result to be `True`.
 3.  Click **"Add Condition"** to define your checks. This can be anything from checking if the player has an item (`CHECK_ITEM`) to checking a global game variable (`CHECK_VARIABLE`).
 4.  Connect the `True` output port to the nodes that should execute if the conditions are met.
-5.  Connect the `False` output port to the nodes that should execute if the conditions are not met. (This is optional—an unconnected branch simply ends.)
+5.  Connect the `False` output port to the nodes that should execute if the conditions are not met. (This is optional-an unconnected branch simply ends.)
 
 ---
 
@@ -112,7 +112,7 @@ The **Timer Node** is a more advanced, non-blocking timer. Unlike the Wait Node,
 
 ### Anchor Node
 
-The **Anchor Node** is a named target point for **Jump To** nodes. It has no input ports—only an `Out` port that activates when a Jump To node targets it. Use anchors to organize long graphs without drawing wires across the entire canvas.
+The **Anchor Node** is a named target point for **Jump To** nodes. It has no input ports-only an `Out` port that activates when a Jump To node targets it. Use anchors to organize long graphs without drawing wires across the entire canvas.
 
 **Core Concept:** A bookmark or label that Jump To nodes can jump to by name.
 
@@ -138,7 +138,7 @@ The **Jump To Node** teleports the execution flow to an **Anchor Node** with the
 
 ### Any Complete Node (v1.3+)
 
-The **Any Complete Node** continues as soon as the **first** of multiple parallel inputs completes. It is the opposite of the Synchronize Node's "wait for all"—here you want a race pattern (e.g., "first to reach the finish line wins").
+The **Any Complete Node** continues as soon as the **first** of multiple parallel inputs completes. It is the opposite of the Synchronize Node's "wait for all"-here you want a race pattern (e.g., "first to reach the finish line wins").
 
 **Core Concept:** Merges multiple paths and proceeds when any one of them completes.
 
@@ -146,3 +146,32 @@ The **Any Complete Node** continues as soon as the **first** of multiple paralle
 1.  Connect 1–16 input ports from different parallel branches.
 2.  Connect the single `Out` port to the next step. As soon as any input receives flow, the node fires and continues.
 3.  Use the Properties Panel to add or remove input ports (1–16).
+
+---
+
+### All Complete Node (v1.5+)
+
+The **All Complete Node** is the opposite of the Any Complete Node. It continues only when **all** of its parallel inputs have completed. This is ideal for synchronizing multiple branches-for example, when the player must finish all three objectives before a reward is triggered.
+
+**Core Concept:** Merges multiple paths and proceeds only when every input has received flow.
+
+**How to Use:**
+1.  Connect the ends of your parallel branches to the various `In` ports. Use the Properties Panel to set the **Input Ports** count (1–16).
+2.  Connect the single `Out` port to the next step. The node will fire only after every connected input has completed.
+3.  Use it after a Parallel Node when you need all branches to finish before continuing (gateway pattern).
+
+---
+
+### Switch Node (v1.5+)
+
+The **Switch Node** performs variable-based branching. It reads a value from the GameState or Quest Instance (a variable set by a **Set Variable Node** or similar) and routes the flow to the matching output port. If no case matches, the flow goes to the **Default** port.
+
+**Core Concept:** Like a switch/case statement in programming-routes flow based on a variable's value.
+
+**How to Use:**
+1.  In the Properties Panel, enter the **Variable** name (e.g., `quest_phase`, `player_choice`, `difficulty`).
+2.  Add cases: each case has a **Value** (e.g., `1`, `true`, `"hard"`) and a **Port Name** (e.g., `Phase 1`, `Easy Mode`).
+3.  Connect each output port (including Default) to the appropriate branch.
+4.  Ensure the variable is set earlier in the quest (e.g., via a Set Variable Node) or in your GameState before the Switch is reached.
+
+---

@@ -132,6 +132,19 @@ The **Reset Progress Node** is the control switch for your defined scopes. When 
 
 ---
 
+### Cancel Scope Node (v1.5+)
+
+The **Cancel Scope Node** aborts a scope from outside—cleaning up all nodes within it (timers, listeners, state) and resetting the scope's execution counter—but **without** restarting the scope. The flow continues from this node's `Out` port. Use it when the player abandons a task, a timeout occurs, or an external event should stop the scope permanently.
+
+**Core Concept:** Unlike Reset Progress, Cancel Scope does **not** jump back to the Start Scope. It stops the scope and moves on.
+
+**How to Use:**
+1.  Place the Cancel Scope Node outside the scope (e.g., connected to an Event Listener that fires on "player_abandoned" or "timeout").
+2.  In the Properties Panel, set **Target Scope ID** to match the scope you want to abort.
+3.  Connect the `Out` port to the next step (e.g., a failure branch, a dialogue, or an End Node).
+
+---
+
 ### Sub Graph Node
 
 ![Sub Graph Node](https://github.com/undomick/godot_quest_weaver/blob/main/docs/media/QWnodes_subgraph_docs.png)
