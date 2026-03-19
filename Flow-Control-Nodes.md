@@ -45,18 +45,24 @@ The **Parallel Node** allows you to activate multiple quest branches simultaneou
 
 ![Synchronize Node](https://github.com/undomick/godot_quest_weaver/blob/main/docs/media/QWnodes_synchronize_docs.png)
 
-The **Synchronize Node** is the counterpart to the Parallel Node. It acts as a gate that waits for multiple, separate quest branches to arrive at it before allowing the main quest flow to continue. This is essential for ensuring that all parallel tasks are completed before a final outcome is triggered.
+The **Synchronize Node** is a **Pattern Matching Gate**. Unlike the simple **All Complete** or **Any Complete** nodes, it lets you define *which combination* of parallel arrivals triggers *which* output(s). Each output has a pattern: for every input, you set **Ignore** (-), **Required** (✓), or **Forbidden** (X). When the current input state matches a pattern, that output fires. This supports success/partial/failure branches, race outcomes, and custom merge logic.
 
-**Core Concept:** The Synchronize Node merges multiple paths back into a single one, waiting for a specific condition to be met before proceeding.
+**Core Concept:** Multiple parallel branches feed into inputs. When they arrive, the node checks each output’s pattern. An output fires if its pattern matches (all Required inputs have arrived, no Forbidden inputs have arrived, Ignored inputs don’t matter). **Logic Mode** controls whether only the first match fires (Exclusive) or all matches fire (Parallel).
 
 **How to Use:**
-1.  Connect the ends of your different parallel branches to the various `In` ports on the Synchronize Node. Use the Properties Panel to add or remove input ports as needed.
-2.  In the Properties Panel, set the **Completion Mode**:
-    *   `WAIT_FOR_ALL`: The node will only fire its outputs after **every single one** of its input ports has been activated.
-    *   `WAIT_FOR_ANY`: The node will fire as soon as the **first** input port is activated.
-    *   `WAIT_FOR_N_INPUTS`: You can specify a custom number of inputs that must be reached.
-3.  You can add multiple output ports, each with its own condition to check the state of the synchronization (e.g., *Did input port 3 arrive before input port 1?*).
-4.  Connect the `Out` port(s) to the rest of your quest.
+1.  Connect the ends of your parallel branches to the **Input** ports (In 1, In 2, …). Use "Add Input" / "Add Output" in the Properties Panel.
+2.  Configure the **Pattern Matrix** (rows = inputs, columns = outputs). Each cell sets how that input affects that output:
+    *   **`-` (Ignore)**: This input does not matter for this output.
+    *   **`✓` (Required)**: This input *must* have received flow for this output to fire.
+    *   **`X` (Forbidden)**: This input *must not* have received flow (e.g. "A arrived but B did not").
+3.  Set **Logic Mode**:
+    *   **Exclusive (Priority)**: The **first** matching output fires; others are skipped. Use for mutually exclusive outcomes (Success / Partial / Failure).
+    *   **Parallel (Gateway)**: **All** matching outputs fire. Use when several paths should continue at once.
+4.  **Keep Listening**: If enabled, the node can fire again when new inputs arrive (for loops). If disabled, it fires once and completes.
+5.  Name output ports (e.g. "Success", "Partial", "Failure"). Each can have an optional **Condition** for extra checks after the pattern matches.
+6.  Connect each output to the next step in your quest.
+
+**Example:** Inputs A, B, C from three parallel branches. Output "All Done" has `[Required, Required, Required]` → fires when all three arrive. Output "Partial" has `[Required, Ignore, Forbidden]` → fires when A arrived and C did not (B ignored). In Exclusive mode, the first match in output order wins; in Parallel mode, both could fire.
 
 ---
 
@@ -138,7 +144,7 @@ The **Jump To Node** teleports the execution flow to an **Anchor Node** with the
 
 ### Any Complete Node (v1.3+)
 
-The **Any Complete Node** continues as soon as the **first** of multiple parallel inputs completes. It is the opposite of the Synchronize Node's "wait for all"-here you want a race pattern (e.g., "first to reach the finish line wins").
+The **Any Complete Node** continues as soon as the **first** of multiple parallel inputs completes. It is the opposite of the **All Complete Node**—here you want a race pattern (e.g., "first to reach the finish line wins").
 
 **Core Concept:** Merges multiple paths and proceeds when any one of them completes.
 
